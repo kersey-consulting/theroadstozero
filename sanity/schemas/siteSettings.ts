@@ -46,7 +46,7 @@ export default defineType({
       name: 'address',
       title: 'Street Address',
       description:
-        'The studio address. Used for the LocalBusiness structured data Google reads for local search and Maps — keep it identical to the Google Business Profile listing.',
+        'Used for the LocalBusiness structured data Google reads for local search. The studio is in a private home, so leave Street Address and ZIP Code empty: City and State alone are enough for local search. Keep it consistent with the Google Business Profile listing.',
       type: 'object',
       options: { collapsible: true, collapsed: true },
       fields: [
@@ -54,7 +54,7 @@ export default defineType({
           name: 'streetAddress',
           title: 'Street Address',
           type: 'string',
-          description: 'Street, suite and studio number on one line, e.g. "1893 E. Skyline Dr, Suite 104, Studio #4"',
+          description: 'Leave empty to keep the address private. If filled in, it is published in the page markup on every page.',
         }),
         defineField({ name: 'addressLocality', title: 'City', type: 'string' }),
         defineField({ name: 'addressRegion', title: 'State', type: 'string', description: 'Two-letter code, e.g. "UT"' }),
@@ -72,7 +72,7 @@ export default defineType({
       name: 'geo',
       title: 'Map Coordinates',
       description:
-        'Latitude/longitude of the studio. Optional, but helps Google place the business accurately in Maps and "near me" results.',
+        'Latitude/longitude of the studio. Leave empty while the studio is in a private home: coordinates pinpoint the address as precisely as a street address.',
       type: 'object',
       options: { collapsible: true, collapsed: true },
       fields: [
@@ -84,7 +84,7 @@ export default defineType({
       name: 'mapUrl',
       title: 'Google Maps Link',
       type: 'url',
-      description: 'Link to the business on Google Maps.',
+      description: 'Link to the business on Google Maps. Leave empty while the studio is in a private home.',
     }),
     defineField({
       name: 'hoursDescription',
