@@ -12,6 +12,7 @@ import ReviewsSection from './ReviewsSection.astro';
 import FaqSection from './FaqSection.astro';
 import CtaSection from './CtaSection.astro';
 import LegalSection from './LegalSection.astro';
+import FinancingWidgetSection from './FinancingWidgetSection.astro';
 
 interface Props {
   sections?: any[];
@@ -92,6 +93,9 @@ const priorityIndex = firstImageIndex >= 0 && firstImageIndex <= 2 ? firstImageI
   }
   if (section._type === 'legalSection') {
     return <LegalSection section={section} variant={variant} />;
+  }
+  if (section._type === 'financingWidgetSection') {
+    return <FinancingWidgetSection section={section} variant={variant} />;
   }
 
   return null;
