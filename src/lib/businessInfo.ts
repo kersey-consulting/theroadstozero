@@ -54,15 +54,14 @@ export interface BusinessProfile {
 const DEFAULTS = {
   name: 'The Road to Zero',
   email: 'info@theroadstozero.com',
+  // City and state only. The studio is now in the owner's home, so the street
+  // address, ZIP, map pin and coordinates are deliberately not published —
+  // here or anywhere else on the site. Only Site Settings can add them back.
   address: {
-    streetAddress: '1893 E. Skyline Dr, Suite 104, Studio #4',
     addressLocality: 'South Ogden',
     addressRegion: 'UT',
-    postalCode: '84403',
     addressCountry: 'US',
   },
-  geo: { latitude: 41.1526204, longitude: -111.9328482 },
-  mapUrl: 'https://maps.app.goo.gl/oibvNrXQZSPwkgAc7',
   hoursDescription: 'By Appointment Only',
   areaServed: ['Utah', 'South Ogden', 'Ogden', 'Salt Lake City', 'Davis County', 'Weber County'],
   priceRange: '$$',
@@ -75,14 +74,15 @@ const trimmed = (value: unknown): string | undefined => {
   return text === '' ? undefined : text;
 };
 
-/** Merges the Sanity address with the fallback field by field, so a partially
- *  filled address in the Studio still produces a complete PostalAddress. */
+/** Merges the Sanity address with the fallback field by field. City, state and
+ *  country always resolve; street and ZIP come only from Site Settings, so an
+ *  empty field there keeps them off the site instead of filling in an old one. */
 function resolveAddress(address?: BusinessAddress): BusinessAddress {
   return {
-    streetAddress: trimmed(address?.streetAddress) ?? DEFAULTS.address.streetAddress,
+    streetAddress: trimmed(address?.streetAddress),
     addressLocality: trimmed(address?.addressLocality) ?? DEFAULTS.address.addressLocality,
     addressRegion: trimmed(address?.addressRegion) ?? DEFAULTS.address.addressRegion,
-    postalCode: trimmed(address?.postalCode) ?? DEFAULTS.address.postalCode,
+    postalCode: trimmed(address?.postalCode),
     addressCountry: trimmed(address?.addressCountry) ?? DEFAULTS.address.addressCountry,
   };
 }
@@ -90,10 +90,11 @@ function resolveAddress(address?: BusinessAddress): BusinessAddress {
 function resolveGeo(geo?: { latitude?: number; longitude?: number }) {
   const { latitude, longitude } = geo ?? {};
   // Both halves or neither — a lone coordinate is meaningless and Google rejects it.
+  // No fallback: coordinates would pinpoint a private address.
   if (typeof latitude === 'number' && typeof longitude === 'number') {
     return { latitude, longitude };
   }
-  return { ...DEFAULTS.geo };
+  return undefined;
 }
 
 export function resolveBusinessProfile(settings?: SiteSettings | null): BusinessProfile {
@@ -116,7 +117,7 @@ export function resolveBusinessProfile(settings?: SiteSettings | null): Business
     logo: trimmed(settings?.goldLogo) ?? trimmed(settings?.logo),
     address: resolveAddress(settings?.address),
     geo: resolveGeo(settings?.geo),
-    mapUrl: trimmed(settings?.mapUrl) ?? DEFAULTS.mapUrl,
+    mapUrl: trimmed(settings?.mapUrl),
     hoursDescription: trimmed(settings?.hoursDescription) ?? DEFAULTS.hoursDescription,
     areaServed: areaServed.length > 0 ? areaServed : [...DEFAULTS.areaServed],
     priceRange: trimmed(settings?.priceRange) ?? DEFAULTS.priceRange,

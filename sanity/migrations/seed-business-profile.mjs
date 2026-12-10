@@ -23,16 +23,13 @@ const client = createClient({
 });
 
 const values = {
+  // City and state only: the studio moved into the owner's home in Dec 2026, so
+  // no street address, ZIP, coordinates or map link (see hide-studio-address.mjs).
   address: {
-    streetAddress: '1893 E. Skyline Dr, Suite 104, Studio #4',
     addressLocality: 'South Ogden',
     addressRegion: 'UT',
-    postalCode: '84403',
     addressCountry: 'US',
   },
-  // Resolved from the "Navigate" link on the /locations hero.
-  geo: { latitude: 41.1526204, longitude: -111.9328482 },
-  mapUrl: 'https://maps.app.goo.gl/oibvNrXQZSPwkgAc7',
   hoursDescription: 'By Appointment Only',
   areaServed: ['Utah', 'South Ogden', 'Ogden', 'Salt Lake City', 'Davis County', 'Weber County'],
   priceRange: '$$',

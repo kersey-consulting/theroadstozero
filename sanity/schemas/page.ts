@@ -419,6 +419,29 @@ export default defineType({
           },
         }),
         defineArrayMember({
+          name: 'financingWidgetSection',
+          title: 'Financing Widget (Cherry)',
+          type: 'object',
+          description:
+            "Cherry's \"Treat now, pay later\" payment-plan widget: hero, payment calculator, how it works and FAQ. Use it once per page. The widget fills itself in, so the fields here are optional.",
+          fields: [
+            defineField({ name: 'title', title: 'Title', type: 'string', description: 'Optional heading shown above the widget. The widget has its own headline, so this can stay empty.' }),
+            defineField({ name: 'intro', title: 'Intro', type: 'text', rows: 3, description: 'Optional short paragraph above the widget.' }),
+            defineField({
+              name: 'defaultPurchaseAmount',
+              title: 'Example Treatment Price',
+              type: 'number',
+              initialValue: 750,
+              description: 'The dollar amount the payment calculator starts on. Visitors can change it.',
+              validation: (r) => r.min(200).max(50000),
+            }),
+          ],
+          preview: {
+            select: { title: 'title' },
+            prepare: ({ title }) => ({ title: 'Financing Widget (Cherry)', subtitle: title || 'Treat now, pay later' }),
+          },
+        }),
+        defineArrayMember({
           name: 'contactSection',
           title: 'Contact Section',
           type: 'object',
